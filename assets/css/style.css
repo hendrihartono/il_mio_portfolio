@@ -1,0 +1,132 @@
+/* === ☀️🌌 Clear Sky ↔ Dark Midnight Mode Toggle === */
+.theme-toggle {
+  position: relative;
+  width: 64px;
+  height: 34px;
+  border-radius: 9999px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  transition: all 0.4s ease;
+  background: linear-gradient(135deg, #bae6fd, #e0f2fe); /* sky mode */
+  box-shadow: 0 0 6px rgba(59, 130, 246, 0.3);
+  overflow: hidden;
+}
+
+.theme-toggle:hover {
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.4);
+}
+
+.toggle-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+}
+
+.toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.5s ease;
+  font-size: 18px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+.emoji {
+  position: absolute;
+  transition: all 0.5s ease;
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+.sun {
+  opacity: 1;
+  transform: scale(1);
+  color: #fbbf24;
+}
+
+.moon {
+  opacity: 0;
+  transform: scale(0.5);
+  color: #93c5fd;
+}
+
+/* === 🌌 DARK MIDNIGHT MODE === */
+html.dark {
+  --bg-color: #0b1120;
+  --text-color: #dbeafe;
+  --accent: #3b82f6;
+}
+
+html.dark body {
+  background: radial-gradient(circle at top center, #1e293b 0%, #0b1120 90%);
+  color: var(--text-color);
+  transition: background 0.6s ease, color 0.4s ease;
+}
+
+html.dark header,
+html.dark footer {
+  background: rgba(11, 17, 32, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+html.dark .theme-toggle {
+  background: linear-gradient(145deg, #1e3a8a, #0b1120);
+  box-shadow: 0 0 12px rgba(96, 165, 250, 0.4);
+}
+
+html.dark .toggle-thumb {
+  transform: translateX(30px);
+  background: radial-gradient(circle at 30% 30%, #60a5fa, #1e3a8a);
+  box-shadow: 0 2px 10px rgba(59, 130, 246, 0.5);
+  color: #fff;
+}
+
+html.dark .sun {
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+html.dark .moon {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* === ☀️ CLEAR BLUE SKY MODE === */
+html:not(.dark) body {
+  background: linear-gradient(180deg, #dbeafe 0%, #eff6ff 60%, #ffffff 100%);
+  color: #0f172a;
+  transition: background 0.6s ease, color 0.4s ease;
+}
+
+html:not(.dark) header,
+html:not(.dark) footer {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* === Typed.js Cursor Fix === */
+#typedText {
+  display: inline-block;
+}
+
+.typed-cursor {
+  display: inline-block !important;
+  vertical-align: middle !important;
+  font-size: inherit !important;
+  margin-left: 3px;
+  margin-top: -10px;
+  color: var(--accent);
+}
